@@ -1,0 +1,12 @@
+{
+  "prompt": "a pharaoh in the style of Egyptian hieroglyphics",
+  "seed": 42,
+  "base_sha256": "4ea0c19df6cb1af96bec702f4b746e3df3c8d50e5acbb5403fc2c826706313a5",
+  "varied_seed_sha256": "d93c31c7044e78f13f4ab519eeeca41e863b057e3d340ebbdab8912594d4bf9f",
+  "varied_seed_differs": true,
+  "varied_prompt_sha256": "2826b6c9a048cd5bcd87cbd27f540effadd1e4fe4c4e064c12b9041882cd9a3d",
+  "varied_prompt_differs": true,
+  "match_score": 0.5951,
+  "shuffled_caption_match_mean": -0.2922,
+  "shuffled_near_chance": true
+}

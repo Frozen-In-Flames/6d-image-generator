@@ -1,0 +1,79 @@
+{
+  "demo": "reduced 64x64 config, 20 epochs, 256 synthetic samples, seed 42. The full 256x256 100-epoch run is a documented longer run.",
+  "config": {
+    "image_size": 64,
+    "latent_size": 128,
+    "batch_size": 8,
+    "epochs": 20,
+    "lr": 0.0002,
+    "beta1": 0.5,
+    "beta2": 0.999,
+    "seed": 42,
+    "dataset_size": 256,
+    "base_channels": 32,
+    "match_weight": 1.0,
+    "depth_weight": 1.0,
+    "flow_weight": 2.0,
+    "kl_weight": 1.0,
+    "device": "cpu"
+  },
+  "train_seconds": 835.7,
+  "final_epoch_losses": {
+    "vae": 0.18893522210419178,
+    "gan_g": 0.6624996969476342,
+    "gan_d": 0.9060305440798402,
+    "match": 1.241290426813066,
+    "rgb": 0.05812166363466531,
+    "depth": 0.050221640383824706,
+    "flow": 0.016301109280902892,
+    "steps": 32,
+    "epoch": 20
+  },
+  "generate": {
+    "prompt": "a pharaoh in the style of Egyptian hieroglyphics",
+    "seed": 42,
+    "config": {
+      "image_size": 64,
+      "latent_size": 128
+    },
+    "generation_seconds": 1.0,
+    "text_image_match_score": 0.5951,
+    "shuffled_caption_match_mean": -0.2922,
+    "shuffled_caption_match_scores": [
+      -0.7275,
+      0.0341,
+      -0.5047,
+      0.2566,
+      0.2566,
+      -0.4208,
+      -0.7275,
+      -0.5047
+    ],
+    "depth_mae": 0.1409,
+    "depth_mae_mean_depth_baseline": 0.2183,
+    "flow_endpoint_error": 0.0821,
+    "flow_endpoint_error_zero_flow_baseline": 0.0302,
+    "flow_endpoint_error_moving_pixels": 0.1328,
+    "flow_endpoint_error_moving_pixels_zero_flow_baseline": 0.1707,
+    "moving_pixel_fraction": 0.177,
+    "channels": [
+      "R",
+      "G",
+      "B",
+      "depth",
+      "flow_u",
+      "flow_v"
+    ],
+    "shape": [
+      6,
+      64,
+      64
+    ],
+    "paths": {
+      "npz": "runs/demo/output/sixd.npz",
+      "rgb": "runs/demo/output/rgb.png",
+      "depth": "runs/demo/output/depth.png",
+      "flow": "runs/demo/output/flow.png"
+    }
+  }
+}

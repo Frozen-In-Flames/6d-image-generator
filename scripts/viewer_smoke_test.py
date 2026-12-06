@@ -47,9 +47,13 @@ def screenshot(chrome, url, out_path):
     return out_path
 
 
-def mean_abs_diff(a_path, b_path):
+def mean_abs_diff(a_path, b_path, region=None):
     a = np.asarray(Image.open(a_path).convert("RGB"), dtype=np.float64)
     b = np.asarray(Image.open(b_path).convert("RGB"), dtype=np.float64)
+    if region is not None:
+        y0, y1, x0, x1 = region
+        a = a[y0:y1, x0:x1]
+        b = b[y0:y1, x0:x1]
     return float(np.mean(np.abs(a - b)))
 
 
@@ -95,15 +99,27 @@ def main():
 
     tilt_diff = mean_abs_diff(shots["tilt_left"], shots["tilt_right"])
     motion_diff = mean_abs_diff(shots["motion_t0"], shots["motion_t1"])
+    # Canvas region only (the 800x800 canvas sits centered below the
+    # heading, form, and file row at this window size): the full-page
+    # diff dilutes the motion signal with unchanged page chrome.
+    canvas_region = (230, 1030, 50, 850)
+    tilt_diff_canvas = mean_abs_diff(shots["tilt_left"], shots["tilt_right"], canvas_region)
+    motion_diff_canvas = mean_abs_diff(shots["motion_t0"], shots["motion_t1"], canvas_region)
     with open(log_path, encoding="utf-8") as fh:
         server_log = fh.read()
+    # Every request in the log is same-origin to the local test server.
+    # The browser's automatic favicon request is local too, not an
+    # external endpoint; only a request to another host would count.
     external = [line for line in server_log.splitlines()
-                if "GET" in line and "output/" not in line and "index.html" not in line]
+                if "GET" in line and "output/" not in line
+                and "index.html" not in line and "favicon.ico" not in line]
     result = {
         "tilt_left_vs_right_mean_abs_diff": round(tilt_diff, 4),
-        "parallax_present": tilt_diff > 0.5,
+        "tilt_left_vs_right_canvas_mean_abs_diff": round(tilt_diff_canvas, 4),
+        "parallax_present": tilt_diff_canvas > 0.5,
         "motion_t0_vs_t1_mean_abs_diff": round(motion_diff, 4),
-        "motion_present": motion_diff > 0.5,
+        "motion_t0_vs_t1_canvas_mean_abs_diff": round(motion_diff_canvas, 4),
+        "motion_present": motion_diff_canvas > 0.5,
         "screenshots": {k: os.path.basename(v) for k, v in shots.items()},
         "server_requests": [line for line in server_log.splitlines() if "GET" in line],
         "external_requests": external,

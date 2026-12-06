@@ -1,0 +1,24 @@
+"GET /index.html?autoload=1&play=0&tiltX=-0.8&tiltY=0&time=0 HTTP/1.1" 200 -
+"GET /output/flow.png HTTP/1.1" 200 -
+"GET /output/depth.png HTTP/1.1" 200 -
+"GET /output/rgb.png HTTP/1.1" 200 -
+code 404, message File not found
+"GET /favicon.ico HTTP/1.1" 404 -
+"GET /index.html?autoload=1&play=0&tiltX=0.8&tiltY=0&time=0 HTTP/1.1" 200 -
+"GET /output/rgb.png HTTP/1.1" 200 -
+"GET /output/depth.png HTTP/1.1" 200 -
+"GET /output/flow.png HTTP/1.1" 200 -
+code 404, message File not found
+"GET /favicon.ico HTTP/1.1" 404 -
+"GET /index.html?autoload=1&play=0&tiltX=0&tiltY=0&time=0 HTTP/1.1" 200 -
+"GET /output/rgb.png HTTP/1.1" 200 -
+"GET /output/depth.png HTTP/1.1" 200 -
+"GET /output/flow.png HTTP/1.1" 200 -
+code 404, message File not found
+"GET /favicon.ico HTTP/1.1" 404 -
+"GET /index.html?autoload=1&play=0&tiltX=0&tiltY=0&time=0.5 HTTP/1.1" 200 -
+"GET /output/rgb.png HTTP/1.1" 200 -
+"GET /output/flow.png HTTP/1.1" 200 -
+"GET /output/depth.png HTTP/1.1" 200 -
+code 404, message File not found
+"GET /favicon.ico HTTP/1.1" 404 -

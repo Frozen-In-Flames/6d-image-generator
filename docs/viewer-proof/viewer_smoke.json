@@ -1,0 +1,38 @@
+{
+  "tilt_left_vs_right_mean_abs_diff": 14.0349,
+  "tilt_left_vs_right_canvas_mean_abs_diff": 20.3176,
+  "parallax_present": true,
+  "motion_t0_vs_t1_mean_abs_diff": 2.2253,
+  "motion_t0_vs_t1_canvas_mean_abs_diff": 3.2241,
+  "motion_present": true,
+  "screenshots": {
+    "tilt_left": "tilt_left.png",
+    "tilt_right": "tilt_right.png",
+    "motion_t0": "motion_t0.png",
+    "motion_t1": "motion_t1.png"
+  },
+  "server_requests": [
+    "\"GET /index.html?autoload=1&play=0&tiltX=-0.8&tiltY=0&time=0 HTTP/1.1\" 200 -",
+    "\"GET /output/flow.png HTTP/1.1\" 200 -",
+    "\"GET /output/depth.png HTTP/1.1\" 200 -",
+    "\"GET /output/rgb.png HTTP/1.1\" 200 -",
+    "\"GET /favicon.ico HTTP/1.1\" 404 -",
+    "\"GET /index.html?autoload=1&play=0&tiltX=0.8&tiltY=0&time=0 HTTP/1.1\" 200 -",
+    "\"GET /output/rgb.png HTTP/1.1\" 200 -",
+    "\"GET /output/depth.png HTTP/1.1\" 200 -",
+    "\"GET /output/flow.png HTTP/1.1\" 200 -",
+    "\"GET /favicon.ico HTTP/1.1\" 404 -",
+    "\"GET /index.html?autoload=1&play=0&tiltX=0&tiltY=0&time=0 HTTP/1.1\" 200 -",
+    "\"GET /output/rgb.png HTTP/1.1\" 200 -",
+    "\"GET /output/depth.png HTTP/1.1\" 200 -",
+    "\"GET /output/flow.png HTTP/1.1\" 200 -",
+    "\"GET /favicon.ico HTTP/1.1\" 404 -",
+    "\"GET /index.html?autoload=1&play=0&tiltX=0&tiltY=0&time=0.5 HTTP/1.1\" 200 -",
+    "\"GET /output/rgb.png HTTP/1.1\" 200 -",
+    "\"GET /output/flow.png HTTP/1.1\" 200 -",
+    "\"GET /output/depth.png HTTP/1.1\" 200 -",
+    "\"GET /favicon.ico HTTP/1.1\" 404 -"
+  ],
+  "external_requests": [],
+  "no_external_requests": true
+}

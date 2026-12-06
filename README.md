@@ -17,7 +17,15 @@ This is Aries Hilton's personal project, built from his June 23, 2023 article "T
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 export PYTHONPATH=src
+```
 
+CPU-only install (smaller, no CUDA libraries):
+
+```sh
+.venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+```
+
+```sh
 # Recorded demo run: train at the reduced demo config, then generate the
 # article's example prompt at a fixed seed.
 .venv/bin/python -m sixd.cli --demo --seed 42 demo --out runs/demo

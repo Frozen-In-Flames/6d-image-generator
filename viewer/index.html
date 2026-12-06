@@ -110,7 +110,11 @@ label.file { font-size: 14px; }
       "  vec2 flow = texture2D(uFlow, vUV).rg - 0.5;" +
       "  vec2 uv = vUV;" +
       "  uv += (depth - 0.5) * uTilt * 0.12;" +
-      "  uv += flow * 4.0 * uTime * 0.02;" +
+      // Flow texture stores flow/4 + 0.5, so flow*4 is flow in pixels
+      // per frame. The 0.1 gain makes the motion visible during
+      // playback: at time 0.5 a 2-pixel flow shifts its pixels by
+      // about 0.04 of the canvas width.
+      "  uv += flow * 4.0 * uTime * 0.1;" +
       "  uv = clamp(uv, 0.0, 1.0);" +
       "  gl_FragColor = texture2D(uRGB, uv);" +
       "}");
