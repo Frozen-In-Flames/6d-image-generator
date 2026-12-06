@@ -66,8 +66,7 @@ def cmd_view_prep(args):
 def cmd_demo(args):
     """Recorded demo run: train at the reduced demo config, then generate
     the article's example prompt at a fixed seed."""
-    cfg = DEMO_CONFIG
-    cfg.seed = args.seed
+    cfg = _config_from_args(args, demo=True)
     train_dir = os.path.join(args.out, "checkpoints")
     gen_dir = os.path.join(args.out, "output")
     train_log = train(cfg, train_dir)

@@ -19,10 +19,12 @@ python -m venv .venv
 export PYTHONPATH=src
 ```
 
-CPU-only install (smaller, no CUDA libraries):
+CPU-only install (smaller, no CUDA libraries). The PyTorch CPU index
+hosts only torch, so install the other packages from PyPI first:
 
 ```sh
-.venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+.venv/bin/pip install numpy pillow matplotlib
+.venv/bin/pip install --index-url https://download.pytorch.org/whl/cpu torch
 ```
 
 ```sh
