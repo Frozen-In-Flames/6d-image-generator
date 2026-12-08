@@ -67,7 +67,7 @@ The build is judged in the patent-office form: Claims, Implications, Methods, Pr
 
 - C1 (text prompt drives a three-stage pipeline that produces a matching image): PROVEN, with the recorded demo run and negative controls.
 - C2 (the output is a six-channel image with depth and motion, viewable from different angles): PROVEN, with the six-channel output, depth and flow errors against ground truth, and viewer screenshots at two tilt positions and two motion frames.
-- C3 (the pipeline trains end to end with the stated losses and hyperparameters): PROVEN, with the training run log and unit tests.
+- C3 (the pipeline trains end to end with the stated losses and hyperparameters, at the recorded demo config of 64x64, batch 8, 20 epochs): PROVEN, with the training run log and unit tests. The full 256x256, batch 64, 100-epoch config is a documented longer run that has not been run and is not claimed.
 - C4 (a local front end lets a user type a prompt and view the image on canvas): PROVEN, with the viewer smoke test.
 - C5 (better than other named image generators): UNPROVEN. No comparison appears in this repo.
 - C6 (real-time generation): UNPROVEN. Generation time is measured and reported, and no real-time claim is made.

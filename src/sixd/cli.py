@@ -11,6 +11,7 @@ import json
 import os
 import shutil
 import sys
+from dataclasses import replace
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -24,19 +25,22 @@ EXAMPLE_PROMPT = CAPTIONS[0]
 
 
 def _config_from_args(args, demo: bool) -> Config:
+    # Start from the base config and override only what the caller
+    # set. Rebuilding Config field by field here previously dropped
+    # the loss weights, so a demo run silently trained with
+    # flow_weight 1.0 instead of DEMO_CONFIG's 2.0 and could not
+    # reproduce the recorded demo run; see tests/test_cli_config.py.
     base = DEMO_CONFIG if demo else FULL_CONFIG
-    cfg = Config(
-        image_size=args.image_size or base.image_size,
-        latent_size=base.latent_size,
-        batch_size=args.batch_size or base.batch_size,
-        epochs=args.epochs or base.epochs,
-        lr=base.lr,
-        beta1=base.beta1,
-        seed=args.seed,
-        dataset_size=args.dataset_size or base.dataset_size,
-        base_channels=base.base_channels,
-    )
-    return cfg
+    overrides = {"seed": args.seed}
+    if args.image_size:
+        overrides["image_size"] = args.image_size
+    if args.batch_size:
+        overrides["batch_size"] = args.batch_size
+    if args.epochs:
+        overrides["epochs"] = args.epochs
+    if args.dataset_size:
+        overrides["dataset_size"] = args.dataset_size
+    return replace(base, **overrides)
 
 
 def cmd_train(args):
